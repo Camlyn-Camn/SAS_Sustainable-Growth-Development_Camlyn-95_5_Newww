@@ -1,0 +1,1395 @@
+/* =========================================================
+   SOLUSI — LANDSCAPE IMAGE BOX + OCEAN FLIP PANELS
+   COMPLETE REPLACEMENT CSS
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Delius&family=Cedarville+Cursive&display=swap');
+
+
+/* =========================================================
+   1. GENERAL SETTINGS
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    background: turquoise;
+    font-family: "Delius", cursive;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   2. LANDSCAPE IMAGE BOX
+========================================================= */
+
+.solusi-container {
+
+    position: relative;
+    width: min(3000px, 99%);
+    min-height: 1200px;
+
+    margin: 55px auto;
+
+    padding: 25px;
+
+    background: #83E8DF;
+
+    border-radius: 30px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 80, 100, 0.15);
+
+    transition:
+        transform 0.7s ease,
+        box-shadow 0.7s ease;
+}
+
+
+/* BOX HOVER */
+
+.solusi-container:hover {
+
+    transform: translateY(-8px) scale(1.02);
+
+    box-shadow:
+        0 15px 30px rgba(0, 80, 100, 0.2),
+        0 0 20px rgba(255, 240, 168, 0.5);
+}
+
+
+/* =========================================================
+   3. IMAGE FRAMES
+========================================================= */
+
+.solusi-image {
+
+    position: relative;
+
+    width: 80%;
+    height: 1000px;
+
+    flex: 0 0 50%;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    border: 4px solid #FFF0A8;
+
+    box-shadow:
+        0 0 10px #FFF0A8,
+        0 0 20px rgba(255, 240, 168, 0.7),
+        0 0 35px rgba(255, 240, 168, 0.4);
+
+    transition:
+        transform 0.7s ease,
+        box-shadow 0.7s ease;
+}
+
+
+/* =========================================================
+   4. IMAGE FIT
+========================================================= */
+
+.solusi-image img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.7s ease;
+}
+
+
+/* ORIGINAL */
+
+.image-original {
+
+    opacity: 1;
+    z-index: 1;
+    transform: scale(1);
+}
+
+
+/* HOVER IMAGE */
+
+.image-hover {
+
+    opacity: 0;
+    z-index: 2;
+    transform: scale(1);
+}
+
+
+/* =========================================================
+   5. IMAGE ZOOM + CROSSFADE
+========================================================= */
+
+.solusi-image:hover {
+
+    transform: scale(1.06);
+
+    box-shadow:
+        0 0 15px #FFF0A8,
+        0 0 30px rgba(255, 240, 168, 0.8),
+        0 0 45px rgba(255, 240, 168, 0.5);
+}
+
+
+.solusi-image:hover .image-original {
+
+    opacity: 0;
+    transform: scale(1.04);
+}
+
+
+.solusi-image:hover .image-hover {
+
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   6. FLIP PANELS — STACK
+========================================================= */
+
+.solusi-right-panels {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 55px;
+
+    width: min(2500px, 94%);
+
+    margin: 60px auto;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   7. OUTER PANEL
+========================================================= */
+
+.solusi-panel {
+
+    position: relative;
+
+    width: 100%;
+    height: 1700px;
+
+    min-width: 0;
+
+    border: 5px solid #FF927F;
+    border-radius: 35px;
+
+    background: #00D1D9;
+
+    box-shadow:
+        0 0 20px rgba(255, 146, 127, 0.3),
+        0 12px 30px rgba(0, 80, 120, 0.15);
+
+    perspective: 1600px;
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+
+    z-index: 1;
+}
+
+
+/* ZOOM */
+
+.solusi-panel:hover {
+
+    transform: scale(1.025);
+
+    border-color: #FFD447;
+
+    box-shadow:
+        0 0 25px rgba(255, 212, 71, 0.6),
+        0 0 45px rgba(255, 146, 127, 0.4),
+        0 20px 45px rgba(0, 80, 120, 0.2);
+
+    z-index: 20;
+}
+
+
+/* =========================================================
+   8. FLIP CARD
+========================================================= */
+
+.solusi-flip-card {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 30px;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+
+/* FLIP */
+
+.solusi-panel:hover .solusi-flip-card {
+
+    transform: rotateY(180deg);
+}
+
+
+/* =========================================================
+   9. FRONT + BACK
+========================================================= */
+
+.solusi-front,
+.solusi-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+
+/* =========================================================
+   10. FRONT
+========================================================= */
+
+.solusi-front {
+
+    background: #00D1D9;
+
+    transform: rotateY(0deg);
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   11. BACK
+========================================================= */
+
+.solusi-back {
+
+    position: absolute;
+
+    transform: rotateY(180deg);
+
+    background: #00D1D9;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 55px;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   12. BACK WAVES
+========================================================= */
+
+.solusi-back::before,
+.solusi-back::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250%;
+    height: 110%;
+
+    left: -75%;
+
+    border-radius:
+        45% 55% 50% 50%
+        /
+        35% 40% 60% 65%;
+
+    pointer-events: none;
+}
+
+
+/* BACK WAVE ONE */
+
+.solusi-back::before {
+
+    top: -20%;
+
+    background: #78E9FF;
+    opacity: 0.85;
+
+    animation:
+        solusiBackWaveOne 12s ease-in-out infinite alternate;
+}
+
+
+/* BACK WAVE TWO */
+
+.solusi-back::after {
+
+    top: 15%;
+
+    background: #43CBEA;
+    opacity: 0.8;
+
+    animation:
+        solusiBackWaveTwo 10s ease-in-out infinite alternate;
+}
+
+
+/* =========================================================
+   13. FULL FLOWING WAVES — FRONT
+========================================================= */
+
+.solusi-water {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+
+/* WAVE BASE */
+
+.solusi-wave {
+
+    position: absolute;
+
+    width: 250%;
+    height: 110%;
+
+    left: -75%;
+
+    border-radius:
+        45% 55% 50% 50%
+        /
+        35% 40% 60% 65%;
+
+    pointer-events: none;
+}
+
+
+/* WAVE ONE */
+
+.solusi-wave.wave-one {
+
+    top: -20%;
+
+    background: #78E9FF;
+
+    opacity: 0.85;
+
+    animation:
+        solusiWaveOne 12s ease-in-out infinite alternate;
+}
+
+
+/* WAVE TWO */
+
+.solusi-wave.wave-two {
+
+    top: 0%;
+
+    background: #43CBEA;
+
+    opacity: 0.85;
+
+    animation:
+        solusiWaveTwo 10s ease-in-out infinite alternate;
+}
+
+
+/* WAVE THREE */
+
+.solusi-wave.wave-three {
+
+    top: 20%;
+
+    background: #17B7E8;
+
+    opacity: 0.8;
+
+    animation:
+        solusiWaveThree 14s ease-in-out infinite alternate;
+}
+
+
+/* WAVE FOUR */
+
+.solusi-wave.wave-four {
+
+    top: 42%;
+
+    background: #32C5AF;
+
+    opacity: 0.65;
+
+    animation:
+        solusiWaveFour 11s ease-in-out infinite alternate;
+}
+
+
+/* =========================================================
+   14. WAVE ANIMATIONS
+========================================================= */
+
+@keyframes solusiWaveOne {
+
+    0% {
+        transform: translateX(-8%) rotate(-8deg);
+    }
+
+    100% {
+        transform: translateX(8%) rotate(7deg);
+    }
+
+}
+
+
+@keyframes solusiWaveTwo {
+
+    0% {
+        transform: translateX(8%) rotate(6deg);
+    }
+
+    100% {
+        transform: translateX(-8%) rotate(-7deg);
+    }
+
+}
+
+
+@keyframes solusiWaveThree {
+
+    0% {
+        transform: translateX(-7%) rotate(-5deg);
+    }
+
+    100% {
+        transform: translateX(7%) rotate(8deg);
+    }
+
+}
+
+
+@keyframes solusiWaveFour {
+
+    0% {
+        transform: translateX(6%) rotate(7deg);
+    }
+
+    100% {
+        transform: translateX(-6%) rotate(-8deg);
+    }
+
+}
+
+
+@keyframes solusiBackWaveOne {
+
+    0% {
+        transform: translateX(-8%) rotate(-8deg);
+    }
+
+    100% {
+        transform: translateX(8%) rotate(7deg);
+    }
+
+}
+
+
+@keyframes solusiBackWaveTwo {
+
+    0% {
+        transform: translateX(8%) rotate(6deg);
+    }
+
+    100% {
+        transform: translateX(-8%) rotate(-7deg);
+    }
+
+}
+
+
+/* =========================================================
+   15. FRONT CONTENT
+========================================================= */
+
+.solusi-panel-content {
+
+    position: relative;
+
+    z-index: 8;
+
+    width: 100%;
+
+    padding: 55px 55px 170px;
+}
+
+
+/* =========================================================
+   16. TITLE
+========================================================= */
+
+.solusi-title {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 14px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 auto 45px;
+
+    padding: 18px 30px;
+
+    border-radius: 22px;
+
+    background: #E76D8A;
+
+    box-shadow:
+        0 5px 0 rgba(0, 100, 100, 0.15),
+        0 0 20px rgba(255, 255, 200, 0.3);
+
+    animation:
+        solusiTitleBounce 3s ease-in-out infinite;
+}
+
+
+.solusi-title-main {
+
+    font-family: 'Cedarville Cursive', cursive;
+
+    font-size: clamp(45px, 4vw, 65px);
+
+    font-weight: bold;
+
+    color: #C74375;
+
+    text-shadow:
+        0 0 5px rgba(255, 255, 210, 0.7),
+        0 0 12px rgba(255, 255, 210, 0.5);
+}
+
+
+.solusi-title-label {
+
+    display: inline-block;
+
+    padding: 12px 22px;
+
+    border-radius: 15px;
+
+    background: #F7D27C;
+
+    color: #F3A6A0;
+
+    font-family: 'Delius', cursive;
+
+    font-size: clamp(25px, 2.5vw, 42px);
+
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+
+@keyframes solusiTitleBounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+
+}
+
+
+/* =========================================================
+   17. FRONT TEXT
+========================================================= */
+
+.solusi-front p {
+
+    position: relative;
+
+    z-index: 8;
+
+    font-family: 'Delius', cursive;
+
+    font-size: clamp(32px, 2vw, 34px);
+
+    font-weight: 700;
+
+    line-height: 1.8;
+
+    color: #D85C70;
+
+    text-align: justify;
+
+    margin: 0;
+
+    padding: 0 8px;
+
+    animation:
+        solusiTextFloat 5s ease-in-out infinite;
+}
+
+
+@keyframes solusiTextFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-5px);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+
+    75% {
+        transform: translateY(-4px);
+    }
+
+}
+
+
+/* =========================================================
+   18. SEA LIFE
+========================================================= */
+
+.solusi-sea-life {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 12;
+
+    pointer-events: none;
+}
+
+
+/* CREATURE BASE */
+
+.solusi-sea-life .creature {
+
+    position: absolute;
+
+    display: inline-block;
+
+    font-size: 36px;
+
+    animation:
+        solusiCreatureFloat 4.5s ease-in-out infinite;
+}
+
+
+/* CREATURE POSITIONS */
+
+.solusi-sea-life .c1 {
+    top: 8%;
+    left: 6%;
+}
+
+.solusi-sea-life .c2 {
+    top: 25%;
+    right: 8%;
+    animation-delay: -2s;
+}
+
+.solusi-sea-life .c3 {
+    top: 45%;
+    left: 5%;
+    animation-delay: -1s;
+}
+
+.solusi-sea-life .c4 {
+    top: 12%;
+    right: 30%;
+    animation-delay: -3s;
+}
+
+.solusi-sea-life .c5 {
+    top: 48%;
+    right: 18%;
+    animation-delay: -1.5s;
+}
+
+.solusi-sea-life .c6 {
+    bottom: 22%;
+    left: 20%;
+    animation-delay: -2.5s;
+}
+
+.solusi-sea-life .c7 {
+    top: 65%;
+    right: 7%;
+    animation-delay: -1s;
+}
+
+.solusi-sea-life .c8 {
+    top: 60%;
+    left: 35%;
+    animation-delay: -3s;
+}
+
+.solusi-sea-life .c9 {
+    top: 35%;
+    left: 25%;
+    animation-delay: -2s;
+}
+
+.solusi-sea-life .c10 {
+    top: 20%;
+    left: 45%;
+    animation-delay: -3.5s;
+}
+
+.solusi-sea-life .c11 {
+    top: 55%;
+    right: 35%;
+    animation-delay: -1.5s;
+}
+
+.solusi-sea-life .c12 {
+    bottom: 24%;
+    right: 40%;
+    animation-delay: -2.5s;
+}
+
+
+/* CREATURE MOVEMENT */
+
+@keyframes solusiCreatureFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    25% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(6px) rotate(-3deg);
+    }
+
+    75% {
+        transform: translateY(-10px) rotate(7deg);
+    }
+
+}
+
+
+/* =========================================================
+   19. FRONT SAND
+========================================================= */
+
+.solusi-sand {
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 145px;
+
+    z-index: 10;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFE3A0 0%,
+            #F5CA78 55%,
+            #EDB967 100%
+        );
+
+    clip-path:
+        polygon(
+            0 12%,
+            12% 7%,
+            25% 15%,
+            39% 8%,
+            55% 14%,
+            69% 7%,
+            84% 13%,
+            100% 8%,
+            100% 100%,
+            0 100%
+        );
+}
+
+
+/* SAND DECOR BASE */
+
+.solusi-sand-item {
+
+    position: absolute;
+
+    display: inline-block;
+
+    font-size: 34px;
+
+    animation:
+        solusiSandFloat 5s ease-in-out infinite;
+}
+
+
+/* SAND POSITIONS */
+
+.solusi-sand-item.s1 {
+    left: 4%;
+    bottom: 15px;
+}
+
+.solusi-sand-item.s2 {
+    left: 17%;
+    bottom: 20px;
+    animation-delay: -2s;
+}
+
+.solusi-sand-item.s3 {
+    left: 32%;
+    bottom: 12px;
+    animation-delay: -1s;
+}
+
+.solusi-sand-item.s4 {
+    left: 47%;
+    bottom: 20px;
+    animation-delay: -3s;
+}
+
+.solusi-sand-item.s5 {
+    left: 61%;
+    bottom: 12px;
+    animation-delay: -1.5s;
+}
+
+.solusi-sand-item.s6 {
+    right: 20%;
+    bottom: 17px;
+    animation-delay: -2.5s;
+}
+
+.solusi-sand-item.s7 {
+    right: 10%;
+    bottom: 13px;
+    animation-delay: -1s;
+}
+
+.solusi-sand-item.s8 {
+    right: 3%;
+    bottom: 18px;
+    animation-delay: -3s;
+}
+
+
+/* =========================================================
+   20. SAND MOVEMENT
+========================================================= */
+
+@keyframes solusiSandFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    25% {
+        transform: translateY(-4px) rotate(2deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(-2deg);
+    }
+
+    75% {
+        transform: translateY(-3px) rotate(3deg);
+    }
+
+}
+
+
+/* =========================================================
+   21. BACK CONTENT
+========================================================= */
+
+.solusi-back-content {
+
+    position: relative;
+
+    z-index: 8;
+
+    width: 95%;
+    max-width: 2000px;
+
+    min-height: 0px;
+
+    margin: auto;
+
+    padding: 65px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 79, 154, 0.8);
+
+    border: 3px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        0 0 20px rgba(255, 255, 255, 0.2),
+        0 10px 30px rgba(0, 80, 120, 0.1);
+}
+
+/* BACK HEADING */
+
+.solusi-back h2 {
+
+    font-family: 'Cedarville Cursive', cursive;
+
+    font-size: clamp(82px, 4vw, 65px);
+
+    font-weight: normal;
+
+    text-align: center;
+
+    color: #F49B56;
+
+    margin: 0 0 30px;
+
+    text-shadow:
+        0 0 8px rgba(255, 79, 154, 0.92)
+}
+
+
+/* BACK TEXT */
+
+.solusi-back p {
+
+    font-family: 'Delius', cursive;
+
+    font-size: clamp(35px, 2vw, 34px);
+
+    line-height: 1.8;
+
+    font-weight: bold;
+
+    text-align: justify;
+
+    color: #FFE08A;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   22. BACK FLOATING CREATURES
+========================================================= */
+
+.solusi-back-decor {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 9;
+}
+
+
+.solusi-back-decor span {
+
+    position: absolute;
+
+    font-size: 35px;
+
+    animation:
+        solusiBackFloat 5s ease-in-out infinite;
+}
+
+
+.solusi-back-decor span:nth-child(1) {
+    top: 8%;
+    left: 7%;
+}
+
+.solusi-back-decor span:nth-child(2) {
+    top: 20%;
+    right: 8%;
+    animation-delay: -2s;
+}
+
+.solusi-back-decor span:nth-child(3) {
+    bottom: 25%;
+    left: 10%;
+    animation-delay: -3s;
+}
+
+.solusi-back-decor span:nth-child(4) {
+    bottom: 25%;
+    right: 10%;
+    animation-delay: -1s;
+}
+
+.solusi-back-decor span:nth-child(5) {
+    top: 55%;
+    left: 5%;
+    animation-delay: -2.5s;
+}
+
+.solusi-back-decor span:nth-child(6) {
+    top: 40%;
+    right: 5%;
+    animation-delay: -1.5s;
+}
+
+
+/* BACK FLOAT */
+
+@keyframes solusiBackFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+
+}
+
+
+/* =========================================================
+   23. BACK SAND
+========================================================= */
+
+.solusi-back-sand {
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 145px;
+
+    z-index: 10;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFE3A0 0%,
+            #F5CA78 55%,
+            #EDB967 100%
+        );
+
+    clip-path:
+        polygon(
+            0 12%,
+            12% 7%,
+            25% 15%,
+            39% 8%,
+            55% 14%,
+            69% 7%,
+            84% 13%,
+            100% 8%,
+            100% 100%,
+            0 100%
+        );
+}
+
+
+/* BACK SAND DECOR */
+
+.solusi-back-sand-item {
+
+    position: absolute;
+
+    display: inline-block;
+
+    font-size: 32px;
+
+    animation:
+        solusiSandFloat 5s ease-in-out infinite;
+}
+
+
+/* BACK SAND POSITIONS */
+
+.solusi-back-sand-item.s1 {
+    left: 4%;
+    bottom: 15px;
+}
+
+.solusi-back-sand-item.s2 {
+    left: 17%;
+    bottom: 20px;
+    animation-delay: -2s;
+}
+
+.solusi-back-sand-item.s3 {
+    left: 32%;
+    bottom: 12px;
+    animation-delay: -1s;
+}
+
+.solusi-back-sand-item.s4 {
+    left: 47%;
+    bottom: 20px;
+    animation-delay: -3s;
+}
+
+.solusi-back-sand-item.s5 {
+    left: 61%;
+    bottom: 12px;
+    animation-delay: -1.5s;
+}
+
+.solusi-back-sand-item.s6 {
+    right: 20%;
+    bottom: 17px;
+    animation-delay: -2.5s;
+}
+
+.solusi-back-sand-item.s7 {
+    right: 10%;
+    bottom: 13px;
+    animation-delay: -1s;
+}
+
+
+/* =========================================================
+   24. RESPONSIVE
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .solusi-container {
+
+        flex-direction: column;
+
+        width: 92%;
+
+        padding: 18px;
+
+        gap: 20px;
+    }
+
+
+    .solusi-image {
+
+        width: 100%;
+
+        flex: 0 0 auto;
+
+        height: 400px;
+    }
+
+
+    .solusi-right-panels {
+
+        width: 92%;
+
+        gap: 35px;
+    }
+
+
+    .solusi-panel {
+
+        height: 600px;
+
+        border-radius: 25px;
+    }
+
+
+    .solusi-flip-card,
+    .solusi-front,
+    .solusi-back {
+
+        border-radius: 20px;
+    }
+
+
+    .solusi-panel-content {
+
+        padding: 40px 25px 145px;
+    }
+
+
+    .solusi-back {
+
+        padding: 25px;
+    }
+
+
+    .solusi-back-content {
+
+        padding: 25px;
+    }
+
+
+    .solusi-title {
+
+        padding: 12px 18px;
+
+        margin-bottom: 30px;
+    }
+
+
+    .solusi-title-main {
+
+        font-size: 35px;
+    }
+
+
+    .solusi-title-label {
+
+        font-size: 22px;
+
+        padding: 10px 15px;
+    }
+
+
+    .solusi-front p,
+    .solusi-back p {
+
+        font-size: 21px;
+
+        line-height: 1.65;
+    }
+
+
+    .solusi-back h2 {
+
+        font-size: 38px;
+    }
+
+
+    .solusi-sea-life .creature,
+    .solusi-back-decor span {
+
+        font-size: 25px;
+    }
+
+
+    .solusi-sand,
+    .solusi-back-sand {
+
+        height: 110px;
+    }
+
+
+    .solusi-sand-item,
+    .solusi-back-sand-item {
+
+        font-size: 22px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .solusi-image {
+
+        height: 300px;
+    }
+
+
+    .solusi-panel {
+
+        height: 500px;
+    }
+
+
+    .solusi-panel-content {
+
+        padding: 30px 20px 125px;
+    }
+
+
+    .solusi-back-content {
+
+        padding: 20px;
+    }
+
+
+    .solusi-front p,
+    .solusi-back p {
+
+        font-size: 18px;
+    }
+
+}
